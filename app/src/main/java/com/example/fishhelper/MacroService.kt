@@ -247,7 +247,8 @@ class MacroService : Service() {
         var catches = 0
         while (running) {
             try {
-                val tap = TapService.instance ?: run { status("접근성 서비스 꺼짐"); running = false; break }
+val tap = TapService.instance
+if (tap == null) { status("접근성 서비스 꺼짐"); running = false; break }
 
                 val relic = tRelic
                 if (relic != null && find(relic) != null) recover(tap)
